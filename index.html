@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BiciValladolid — ruta por carril bici</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <h1>BiciValladolid</h1>
+        <p class="sub">Prueba de concepto · enrutado por la red de carril bici</p>
+
+        <div class="card">
+          <strong>Buscar ruta</strong>
+          <div class="geo">
+            <span class="dot start"></span>
+            <input type="text" id="from" autocomplete="off" placeholder="Origen — calle y número" />
+            <ul class="suggest" id="from-list"></ul>
+          </div>
+          <div class="geo">
+            <span class="dot end"></span>
+            <input type="text" id="to" autocomplete="off" placeholder="Destino — calle y número" />
+            <ul class="suggest" id="to-list"></ul>
+          </div>
+          <p class="hint">…o haz clic en el mapa para fijar origen y destino.</p>
+          <button id="clear">Borrar ruta</button>
+        </div>
+
+        <div id="result" class="card hidden"></div>
+
+        <div class="card">
+          <strong>Opciones de ruta</strong>
+          <div class="slabel">Preferencia de carril bici: <b id="prefer-val">Equilibrada</b></div>
+          <input type="range" id="prefer" min="0" max="100" value="60" />
+          <div class="ends"><span>Ruta más corta</span><span>Máx. carril bici</span></div>
+          <label class="row" style="margin-top:10px"><input type="checkbox" id="oneway" /> Respetar sentido único</label>
+          <p class="hint">A la izquierda: ruta más corta (estilo Google). A la derecha: máximo carril bici, aunque sea más larga.</p>
+        </div>
+
+        <div class="card">
+          <strong>Capas</strong>
+          <label class="row"><input type="checkbox" id="lyr-lanes" checked /> Carril bici</label>
+          <label class="row"><input type="checkbox" id="lyr-parking" /> Aparcabicis</label>
+          <label class="row"><input type="checkbox" id="lyr-biki" /> Estaciones BIKI</label>
+        </div>
+
+        <div class="card legend">
+          <strong>Tipo de carril</strong>
+          <div class="row"><span class="line exclusivo"></span> Exclusivo / segregado</div>
+          <div class="row"><span class="line compartido"></span> Compartido</div>
+          <div class="row"><span class="line ciclocarril"></span> Ciclocarril (calzada)</div>
+          <div class="row"><span class="line route"></span> Ruta (calle + carril)</div>
+        </div>
+
+        <div id="diag" class="card diag"></div>
+
+        <p class="attr">
+          Datos: <a href="https://gisava.valladolid.es" target="_blank" rel="noopener">Ayuntamiento de Valladolid</a>
+          (CC BY 3.0 ES) · Base: © OpenStreetMap, © CARTO
+        </p>
+      </aside>
+      <div id="map"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
